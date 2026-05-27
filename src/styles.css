@@ -32,13 +32,15 @@ a {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  overflow: auto;
+  height: 100vh;
+  overflow: hidden;
   border-right: 1px solid #cbd5e1;
   background: #ffffff;
   padding: 22px;
 }
 
 .brand-block {
+  flex: 0 0 auto;
   border-left: 4px solid #0f766e;
   padding-left: 12px;
 }
@@ -62,6 +64,12 @@ a {
   background: #ffffff;
   padding: 16px;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.panel,
+.error-box,
+.app-footer {
+  flex: 0 0 auto;
 }
 
 .panel-title {
@@ -142,7 +150,12 @@ input:focus {
 }
 
 .history {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
   min-height: 0;
+  overflow: hidden;
 }
 
 .app-footer {
@@ -150,6 +163,7 @@ input:focus {
   gap: 4px;
   margin-top: auto;
   border-top: 1px solid #e2e8f0;
+  background: #ffffff;
   color: #64748b;
   font-size: 12px;
   line-height: 1.45;
@@ -164,6 +178,9 @@ input:focus {
 .analysis-list {
   display: grid;
   gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
 }
 
 .analysis-card {
@@ -396,6 +413,16 @@ input:focus {
   .sidebar {
     grid-row: 2;
     height: auto;
+    overflow: visible;
+  }
+
+  .history,
+  .analysis-list {
+    overflow: visible;
+  }
+
+  .analysis-list {
+    padding-right: 0;
   }
 
   .workspace {
